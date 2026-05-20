@@ -1,8 +1,12 @@
-# Ktlint example Project to demonstrate issue with editorconfig loading
+# Ktlint example project to demonstrate issue with editorconfig loading
+
+This project has an editorconfig file in the root directory and one in `folder1`.
+
+My expectation is that the rules are read from both files and merged correctly when execution ktlint against a file in `folder1`.
 
 ## Howto
 
-* Put ktlint and ktlint.bat in the root Directory
+* Put ktlint and ktlint.bat in the root directory
 * Execute cases like explained below
 
 
@@ -12,7 +16,7 @@
 ktlint.bat --log-level=debug --stdin --stdin-path folder1\Example.kt < folder1\Example.kt
 ```
 
-Output is from editorconfig from folder1 only, not merged with root.
+Rules are loaded from `folder1/.editorconfig` only, but not from the root.
 
 ```none
 16:33:21.992 [main] DEBUG com.pinterest.ktlint.rule.engine.internal.EditorConfigLoader -- Effective editorconfig properties for file 'folder1\Example.kt':
@@ -27,7 +31,7 @@ Output is from editorconfig from folder1 only, not merged with root.
 ktlint.bat --log-level=debug --stdin --stdin-path folder2\Example.kt < folder2\Example.kt
 ```
 
-No rules from editorconfig can be loaded, root editorconfig is ignored.
+No rules are loaded at all as folder2 has no editorconfig, root editorconfig is ignored.
 
 ```none
 16:45:19.869 [main] DEBUG com.pinterest.ktlint.rule.engine.internal.EditorConfigLoader -- Effective editorconfig properties for file 'folder2\Example.kt':
@@ -41,7 +45,7 @@ No rules from editorconfig can be loaded, root editorconfig is ignored.
 ktlint.bat --log-level=debug --stdin --stdin-path C:\ktlint-example\folder1\Example.kt < folder1\Example.kt
 ```
 
-Output is merged.
+Rules are loaded from both files and merged as expected.
 
 ```none
 16:32:24.419 [main] DEBUG com.pinterest.ktlint.rule.engine.internal.EditorConfigLoader -- Effective editorconfig properties for file 'C:\ktlint-example\folder1\Example.kt':
@@ -60,7 +64,8 @@ Output is merged.
 ktlint.bat --log-level=debug --stdin < folder1\Example.kt
 ```
 
-Output is not merged, but read from root editorconfig.
+Rules are only read from root editorconfig as no path information is available.
+This case is just for comparison.
 
 ```none
 16:33:53.620 [main] DEBUG com.pinterest.ktlint.rule.engine.internal.EditorConfigLoader -- Effective editorconfig properties:
