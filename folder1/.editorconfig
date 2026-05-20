@@ -1,0 +1,3 @@
+[{*.kt,*.kts,*.kt.ftl}]
+ktlint_standard_function-naming = disabled
+indent_size = 4
